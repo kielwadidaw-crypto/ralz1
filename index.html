@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RalzCrasher v1.0 Peju Ulti Ewe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap');
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: linear-gradient(135deg, #0a001f, #2a0033, #1a001f);
+            color: #cc00ff;
+            font-family: 'Orbitron', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(200,0,255,0.03) 20px, rgba(200,0,255,0.03) 40px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container { max-width: 480px; margin: 0 auto; padding: 15px; }
+
+        /* Login Screen */
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-box {
+            background: rgba(20, 0, 40, 0.95);
+            border: 3px solid #cc00ff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 0 60px rgba(204, 0, 255, 0.7);
+            text-align: center;
+        }
+        .title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #cc00ff, #00ffcc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px #cc00ff;
+            margin-bottom: 10px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #9900cc;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05rem;
+        }
+        input:focus, select:focus {
+            border-color: #00ffcc;
+            outline: none;
+            box-shadow: 0 0 20px #00ffcc;
+        }
+        button {
+            background: linear-gradient(90deg, #cc00ff, #9900cc);
+            border: none;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #00ffcc;
+        }
+
+        /* Main App */
+        #main-app { display: none; }
+
+        .header {
+            background: rgba(30, 0, 50, 0.95);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #cc00ff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .hamburger {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #cc00ff;
+        }
+        .role-badge {
+            background: #00ffcc;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .bug-box {
+            background: rgba(20, 0, 40, 0.9);
+            border: 3px solid #cc00ff;
+            border-radius: 18px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 0 50px rgba(204, 0, 255, 0.5);
+        }
+        .success {
+            display: none;
+            background: rgba(0, 255, 100, 0.15);
+            border: 3px solid #00ff88;
+            color: #00ff88;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 0 40px #00ff88;
+            animation: glowGreen 1.5s infinite alternate;
+        }
+        @keyframes glowGreen {
+            from { box-shadow: 0 0 20px #00ff88; }
+            to { box-shadow: 0 0 60px #00ff88; }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 320px;
+            height: 100%;
+            background: #1a0022;
+            border-right: 4px solid #cc00ff;
+            transition: left 0.4s ease;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .sidebar.active { left: 0; }
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .close-btn {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ff00aa;
+        }
+        .sidebar a {
+            display: block;
+            padding: 15px 20px;
+            color: #cc99ff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            margin: 8px 0;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .sidebar a:hover {
+            background: rgba(204, 0, 255, 0.3);
+            color: white;
+        }
+
+        .by-gerald {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #666;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h1 class="title">RALZCRASHER</h1>
+            <p style="color:#9900cc; margin-bottom:30px;">v1.0 Peju Ulti Ewe</p>
+            
+            <input type="text" id="username" placeholder="Username" autocomplete="off">
+            <input type="password" id="password" placeholder="Password" autocomplete="off">
+            
+            <button onclick="login()">LOGIN</button>
+            
+            <p style="margin-top:20px; font-size:0.9rem; color:#666;">
+                Role Owner: ralz999 / owner<br>
+                Role Member: member / ralz
+            </p>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-app">
+        <div class="header">
+            <div class="hamburger" onclick="toggleSidebar()">☰</div>
+            <div style="text-align:center;">
+                <div style="font-size:1.6rem; font-weight:900; color:#cc00ff;">RALZCRASHER</div>
+                <div style="font-size:0.85rem; color:#00ffcc;">v1.0 Peju Ulti Ewe</div>
+            </div>
+            <div id="role-badge" class="role-badge"></div>
+        </div>
+
+        <div class="container">
+            <div class="bug-box">
+                <h2 style="text-align:center; color:#cc00ff; margin-bottom:25px;">BUG WA SENDER</h2>
+                
+                <label style="color:#cc99ff;">Nomor Target (62xxxxxxx)</label>
+                <input type="text" id="target" placeholder="6281234567890" maxlength="15">
+                
+                <label style="color:#cc99ff; display:block; margin-top:15px;">Type Bug</label>
+                <select id="bug-type">
+                    <option value="Force Invisible">Force Invisible</option>
+                    <option value="Force one msg">Force one msg</option>
+                    <option value="Delay hard">Delay hard</option>
+                    <option value="Layar gabisa di sentuh">Layar gabisa di sentuh</option>
+                    <option value="Sedot kuota">Sedot kuota</option>
+                </select>
+                
+                <button onclick="sendBug()" style="margin-top:25px; background:linear-gradient(90deg, #ff00aa, #cc00ff);">KIRIM BUG</button>
+            </div>
+
+            <div id="success-msg" class="success">
+                <h3>✔ BUG SUCCESSFULLY SENT!</h3>
+                <p id="success-detail"></p>
+            </div>
+        </div>
+
+        <div class="by-gerald">By | Gerald</div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#cc00ff;">Dashboard</h2>
+            <span class="close-btn" onclick="toggleSidebar()">✕</span>
+        </div>
+        
+        <a href="#" onclick="changePassword()">Change Password</a>
+        <a href="#" onclick="logout()">Log Out</a>
+        <hr style="border-color:#550077; margin:20px 0;">
+        <a href="https://www.tiktok.com/@rallzy.xiterz" target="_blank">Komunitas → TikTok @rallzy.xiterz</a>
+        
+        <div style="position:absolute; bottom:30px; left:20px; font-size:0.85rem; color:#666;">
+            Version: 1.0 Peju Max<br>
+            Dev: RalzXiterz
+        </div>
+    </div>
+
+    <script>
+        let currentRole = "";
+
+        function login() {
+            const usn = document.getElementById("username").value.trim();
+            const pw = document.getElementById("password").value.trim();
+
+            if (usn === "ralz999" && pw === "owner") {
+                currentRole = "OWNER";
+            } else if (usn === "member" && pw === "ralz") {
+                currentRole = "MEMBER";
+            } else {
+                alert("Username atau Password salah!");
+                return;
+            }
+
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("main-app").style.display = "block";
+            document.getElementById("role-badge").innerText = currentRole;
+        }
+
+        function sendBug() {
+            const target = document.getElementById("target").value.trim();
+            const type = document.getElementById("bug-type").value;
+
+            if (!target) {
+                alert("Masukkan nomor target terlebih dahulu!");
+                return;
+            }
+
+            const success = document.getElementById("success-msg");
+            document.getElementById("success-detail").innerHTML = `
+                Target: <b>${target}</b><br>
+                Type: <b>${type}</b><br><br>
+                Status: <span style="color:#00ff88;">SUCCESS</span>
+            `;
+            success.style.display = "block";
+
+            // Auto hide after 6 seconds
+            setTimeout(() => {
+                success.style.display = "none";
+            }, 6000);
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("active");
+        }
+
+        function changePassword() {
+            const newPass = prompt("Masukkan password baru:");
+            if (newPass) {
+                alert("Password berhasil diubah menjadi: " + newPass + "\n(Simulasi sukses)");
+            }
+        }
+
+        function logout() {
+            if (confirm("Yakin ingin logout?")) {
+                document.getElementById("main-app").style.display = "none";
+                document.getElementById("login-screen").style.display = "flex";
+                document.getElementById("username").value = "";
+                document.getElementById("password").value = "";
+            }
+        }
+
+        // Close sidebar when clicking outside
+        document.addEventListener("click", function(e) {
+            const sidebar = document.getElementById("sidebar");
+            if (!sidebar.contains(e.target) && !e.target.classList.contains("hamburger")) {
+                sidebar.classList.remove("active");
+            }
+        });
+    </script>
+</body>
+</html>
